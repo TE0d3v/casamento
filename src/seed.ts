@@ -13,6 +13,7 @@ export function createSeed(): WeddingData {
       city: 'Fortaleza (CE)',
       budgetTotal: 30000,
       guestGoal: 150,
+      theme: 'auto',
     },
     categories: [
       { id: 'cat-local', name: 'Local e buffet' },

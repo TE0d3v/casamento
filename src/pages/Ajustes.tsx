@@ -1,7 +1,7 @@
 import { useRef, useState, type ReactNode } from 'react'
 import { migrate, useStore } from '../store'
 import { createSeed } from '../seed'
-import { ColorPicker, Field, MoneyInput } from '../components/ui'
+import { ColorPicker, Field, MoneyInput, Segmented } from '../components/ui'
 import { COLORS, money, sum, today, uid } from '../utils'
 
 export default function Ajustes() {
@@ -63,6 +63,20 @@ export default function Ajustes() {
             <input type="number" inputMode="numeric" value={s.guestGoal || ''} onChange={(e) => setSettings({ guestGoal: Number(e.target.value) || 0 })} />
           </Field>
         </div>
+      </section>
+
+      <section className="card">
+        <h3>Aparência</h3>
+        <Segmented
+          value={s.theme}
+          options={[
+            { value: 'auto', label: 'Automático' },
+            { value: 'light', label: '☀︎ Claro' },
+            { value: 'dark', label: '☾ Escuro' },
+          ]}
+          onChange={(theme) => setSettings({ theme })}
+        />
+        <p className="muted small">Automático segue o modo claro/escuro do celular.</p>
       </section>
 
       <Section title="Categorias de gasto" hint={catBudgets > 0 ? `Tetos somam ${money(catBudgets)} de ${money(s.budgetTotal)}` : 'Defina um teto por categoria se quiser acompanhar.'}>

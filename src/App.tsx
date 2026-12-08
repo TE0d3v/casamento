@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { useStore } from './store'
+import type { Theme } from './types'
 import Inicio from './pages/Inicio'
 import Gastos from './pages/Gastos'
 import Convidados from './pages/Convidados'
@@ -32,6 +34,8 @@ const readHash = (): Tab => {
 
 export default function App() {
   const [tab, setTab] = useState<Tab>(readHash)
+  const { data } = useStore()
+  useTheme(data.settings.theme)
 
   useEffect(() => {
     const onHash = () => setTab(readHash())
@@ -72,4 +76,20 @@ export default function App() {
       </nav>
     </div>
   )
+}
+
+/** Aplica o tema (automático segue o celular) e guarda a escolha para evitar "piscar" ao abrir. */
+function useTheme(theme: Theme) {
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)')
+    const apply = () => {
+      const dark = theme === 'dark' || (theme === 'auto' && mq.matches)
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#161214' : '#fbf7f4')
+    }
+    apply()
+    localStorage.setItem('casamento:theme', theme)
+    mq.addEventListener('change', apply)
+    return () => mq.removeEventListener('change', apply)
+  }, [theme])
 }

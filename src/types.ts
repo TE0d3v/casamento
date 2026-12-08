@@ -6,7 +6,10 @@ export interface Settings {
   city: string
   budgetTotal: number
   guestGoal: number
+  theme: Theme
 }
+
+export type Theme = 'auto' | 'light' | 'dark'
 
 /** Categoria de gasto (Local, Fotografia, Música...). `budget` é o teto opcional da categoria. */
 export interface Category {
